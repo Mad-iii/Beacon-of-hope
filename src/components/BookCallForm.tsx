@@ -41,19 +41,18 @@ export default function BookCallForm() {
     setErrors(errs);
     if (Object.keys(errs).length) return;
 
-    const lines = [
+    const lines: string[] = [
       "Hello, I'd like to book a call.",
       "",
       `Parent name: ${name}`,
       `Phone: ${phone}`,
       `Child's age: ${age}`,
       `Concern: ${selected.join(", ")}`,
-      time && `Preferred time: ${time}`,
-      message && `Message: ${message}`,
-    ].filter((l) => l !== "" && l !== false && l !== undefined);
+    ];
+    if (time) lines.push(`Preferred time: ${time}`);
+    if (message) lines.push(`Message: ${message}`);
 
-    // keep the blank line after the greeting
-    const text = [lines[0], "", ...lines.slice(1)].join("\n");
+    const text = lines.join("\n");
     window.open(waLink(text), "_blank", "noopener,noreferrer");
   }
 
