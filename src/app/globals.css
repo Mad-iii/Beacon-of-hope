@@ -1,26 +1,116 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-paper: #faf8f3;
+  --color-tint: #eef3f8;
+  --color-leaf-tint: #eef4ec;
+  --color-ink: #14304d;
+  --color-ink-soft: #4a5f74;
+  --color-line: #d6dde4;
+  --color-brand: #1b5e9f;
+  --color-brand-dark: #154a7e;
+  --color-leaf: #4b8140;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+
+  /* no rounded corners anywhere */
+  --radius-*: initial;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+  ::selection {
+    background: var(--color-brand);
+    color: var(--color-paper);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+  .bg-ink :focus-visible {
+    outline-color: var(--color-paper);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    * {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+@utility container-site {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* ---------- house intro ---------- */
+:root {
+  --header-h: 81px;
+}
+@media (min-width: 768px) {
+  :root {
+    --header-h: 113px;
+  }
+}
+
+.site-chrome {
+  transition: opacity 0.45s ease;
+}
+html[data-intro="on"] .site-chrome {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-wrap {
+    height: auto !important;
+    margin-top: 0 !important;
+  }
+  .intro-stage {
+    position: relative !important;
+    height: auto !important;
+  }
+  .intro-house {
+    display: none !important;
+  }
+  .intro-site {
+    position: relative !important;
+    transform: none !important;
+    padding-top: 4rem !important;
+    padding-bottom: 4rem;
+  }
 }
